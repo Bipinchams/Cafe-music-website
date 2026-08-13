@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAJHA — a digital café inspired by Nepal, memories and music.">
+    <title>SAJHA — Music · Memories · Nepal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Real YouTube player. It is off-screen, but NOT display:none or zero-sized. -->
+    <div id="youtubePlayer"></div>
+
+    <header class="site-header">
+        <a href="#home" class="logo">BIPIN<span>.</span></a>
+
+       <nav class="main-nav">
+    <a href="#home">HOME</a>
+    <a href="#music">MUSIC</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#memories">MEMORIES</a>
+    <a href="#about">ABOUT</a>
+</nav>
+        <button class="cafe-button" id="cafeButton">YOUR CAFÉ</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-photo" id="heroPhoto"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <p class="eyebrow">MUSIC · MEMORIES · NEPAL</p>
+                <h1 id="heroTitle">BIPIN</h1>
+                <p class="hero-quote">“A little café on the internet.”</p>
+                <p class="hero-copy">Choose a photograph.<br>Put on a song.<br>Stay for a while.</p>
+
+                <div class="photo-controls">
+                    <button id="previousPhoto">← PREVIOUS</button>
+                    <span id="photoCounter">01 / 20</span>
+                    <button id="nextPhoto">NEXT →</button>
+                </div>
+
+                <p class="photo-location" id="photoLocation">DHARAN,NEPAL</p>
+            </div>
+
+            <div class="hero-player">
+                <div class="cassette">
+                    <div class="cassette-label">
+                        <span>BIPIN</span>
+                        <small>NOW PLAYING</small>
+                    </div>
+
+                    <div class="reels">
+                        <div class="reel" id="reelLeft"><i></i></div>
+                        <div class="reel" id="reelRight"><i></i></div>
+                    </div>
+
+                    <div class="cassette-window"></div>
+                </div>
+
+                <div class="player-info">
+                    <img id="songCover" src="" alt="Song cover">
+                    <div>
+                        <p class="now-playing">NOW PLAYING</p>
+                        <h2 id="songTitle">Timro Yaad</h2>
+                        <p id="songArtist">Purna Rai</p>
+                    </div>
+                </div>
+
+                <div class="player-controls">
+                    <button id="prevSong" aria-label="Previous song">PREV</button>
+                    <button id="playButton" class="play-button">PLAY</button>
+                    <button id="nextSong" aria-label="Next song">NEXT</button>
+                </div>
+
+                <button id="loopButton" class="loop-button">LOOP OFF</button>
+                <p id="playerMessage" class="player-message"></p>
+            </div>
+        </section>
+
+        <section class="music-section section" id="music">
+            <div class="section-heading">
+                <p class="eyebrow">THE CAFÉ RADIO</p>
+                <h2>Put something<br><em>on.</em></h2>
+                <p>Build a little soundtrack for your evening. Add songs, choose one, and let SAJHA play them without leaving the café.</p>
+            </div>
+
+            <div class="playlist-wrap">
+                <div class="playlist-top">
+                    <span>PLAYLIST</span>
+                    <span id="trackCount">01 TRACK</span>
+                </div>
+
+                <div id="playlist" class="playlist"></div>
+
+                <button id="addSongButton" class="add-song">+ ADD YOUTUBE SONG</button>
+            </div>
+        </section>
+        
+        <section class="gallery-section" id="gallery">
+    <div class="gallery-heading">
+        <p class="eyebrow">THE PHOTOGRAPHS</p>
+        <h2>Nepal,<br><em>through memory.</em></h2>
+    </div>
+
+    <div class="gallery" id="photoGallery"></div>
+</section>
+        <section class="memories-section section" id="memories">
+            <div class="memory-intro">
+                <p class="eyebrow">MEMORIES</p>
+                <h2>Nepal,<br><em>remembered slowly.</em></h2>
+            </div>
+
+            <div class="memory-grid">
+                <div class="memory-image image-one"></div>
+                <div class="memory-text">
+                    <p>Old streets.</p>
+                    <p>Small tea shops.</p>
+                    <p>Mountain roads.</p>
+                    <p>Evening conversations.</p>
+                </div>
+                <div class="memory-image image-two"></div>
+                <div class="memory-caption">
+                    SAJHA is a digital café inspired by the ordinary moments that make Nepal feel like home.
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section section" id="about">
+            <div>
+                <p class="eyebrow">ABOUT SAJHA</p>
+                <h2>A café<br><em>without walls.</em></h2>
+            </div>
+
+            <div class="about-copy">
+                <p>
+                    SAJHA combines photography, music, memories and café culture
+                    into one quiet digital experience.
+                </p>
+                <p>
+                    There is no single café here. Every visitor can create their
+                    own little corner of Nepal.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>SAJHA.</span>
+        <span>MUSIC · MEMORIES · NEPAL</span>
+        <span id="footerCafeName">YOUR CAFÉ</span>
+    </footer>
+
+    <!-- Café name modal -->
+    <div class="modal" id="cafeModal" aria-hidden="true">
+        <div class="modal-box">
+            <button class="modal-close" data-close="cafeModal">×</button>
+            <p class="eyebrow">YOUR PLACE</p>
+            <h2>Name your café.</h2>
+            <label for="cafeName">CAFÉ NAME</label>
+            <input id="cafeName" type="text" maxlength="32" placeholder="Bipin's Café">
+            <button id="saveCafe" class="modal-submit">SAVE</button>
+        </div>
+    </div>
+
+    <!-- Add song modal -->
+    <div class="modal" id="songModal" aria-hidden="true">
+        <div class="modal-box">
+            <button class="modal-close" data-close="songModal">×</button>
+            <p class="eyebrow">NEW TRACK</p>
+            <h2>Add a song.</h2>
+
+            <label for="youtubeUrl">YOUTUBE URL</label>
+            <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+
+            <label for="songName">SONG TITLE</label>
+            <input id="songName" type="text" placeholder="Song name">
+
+            <label for="artistName">ARTIST</label>
+            <input id="artistName" type="text" placeholder="Artist name">
+
+            <button id="addSongSubmit" class="modal-submit">ADD TO PLAYLIST</button>
+            <p id="songFormMessage" class="form-message"></p>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
