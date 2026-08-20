@@ -1,6 +1,4 @@
-// ============================================
-// SAJHA — Vanilla JavaScript
-// ============================================
+
 
 const defaultPlaylist = [
     {
@@ -15,9 +13,9 @@ const photos = Array.from({ length: 20 }, (_, index) => {
     const number = String(index + 1).padStart(2, "0");
 
     const locations = [
-        "KATHMANDU, NEPAL",
-        "PATAN, NEPAL",
         "BHAKTAPUR, NEPAL",
+        "PATAN, NEPAL",
+        "KATHMANDU, NEPAL",
         "POKHARA, NEPAL",
         "ILAM, NEPAL",
         "BANDIPUR, NEPAL",
@@ -43,7 +41,6 @@ const photos = Array.from({ length: 20 }, (_, index) => {
     };
 });
 
-// ---------- State ----------
 
 let playlist = loadPlaylist();
 let currentSongIndex = 0;
@@ -53,7 +50,6 @@ let cafeName = localStorage.getItem("sajhaCafeName") || "SAJHA";
 let player = null;
 let playerReady = false;
 
-// ---------- DOM ----------
 
 const heroPhoto = document.getElementById("heroPhoto");
 const photoCounter = document.getElementById("photoCounter");
@@ -100,7 +96,7 @@ function saveCafeName() {
     localStorage.setItem("sajhaCafeName", cafeName);
 }
 
-// ---------- YouTube API ----------
+
 
 window.onYouTubeIframeAPIReady = function () {
     const currentSong = playlist[currentSongIndex];
@@ -123,8 +119,7 @@ window.onYouTubeIframeAPIReady = function () {
         }
     };
 
-    // Only use origin on http/https.
-    // Do not use window.location.origin for file:// development.
+    
     if (
         window.location.protocol === "http:" ||
         window.location.protocol === "https:"
@@ -179,7 +174,7 @@ function onPlayerError(event) {
     }
 }
 
-// ---------- Playback ----------
+
 
 function playCurrentSong() {
     if (!playerReady || !player) {
@@ -202,7 +197,7 @@ function playCurrentSong() {
         startSeconds: 0
     });
 
-    // Explicit user action calls playVideo.
+
     player.playVideo();
 }
 
@@ -257,7 +252,7 @@ function playPreviousSong() {
     }
 }
 
-// ---------- Player UI ----------
+
 
 function updatePlayerInterface() {
     const song = playlist[currentSongIndex];
@@ -285,7 +280,7 @@ function setReelsPlaying(isPlaying) {
     }
 }
 
-// ---------- Playlist ----------
+
 
 function renderPlaylist() {
     playlistElement.innerHTML = "";
@@ -375,7 +370,7 @@ function removeSong(index) {
     updatePlayerInterface();
 }
 
-// ---------- Add Song ----------
+
 
 function addSong() {
     const url = document.getElementById("youtubeUrl").value.trim();
@@ -475,7 +470,7 @@ function createFallbackCover() {
     `);
 }
 
-// ---------- Photos ----------
+
 
 function showPhoto(index) {
     currentPhotoIndex =
@@ -495,7 +490,7 @@ function showPhoto(index) {
     }, 220);
 }
 
-// ---------- Café Name ----------
+
 
 function updateCafeName() {
     document.getElementById("heroTitle").textContent = cafeName;
@@ -518,7 +513,7 @@ function saveCafe() {
     closeModal(cafeModal);
 }
 
-// ---------- Modals ----------
+
 
 function openModal(modal) {
     modal.classList.add("open");
@@ -545,7 +540,6 @@ document.querySelectorAll("[data-close]").forEach(button => {
     });
 });
 
-// ---------- Event Listeners ----------
 
 playButton.addEventListener("click", togglePlay);
 
@@ -581,7 +575,8 @@ document.getElementById("addSongButton").addEventListener("click", () => {
 
 document.getElementById("addSongSubmit").addEventListener("click", addSong);
 
-// Enter key works in modal inputs.
+
+
 document.getElementById("youtubeUrl").addEventListener("keydown", event => {
     if (event.key === "Enter") {
         addSong();
@@ -594,23 +589,20 @@ document.getElementById("cafeName").addEventListener("keydown", event => {
     }
 });
 
-// ---------- Start ----------
 
 function init() {
     updateCafeName();
     updatePlayerInterface();
 
-    // Initial photo.
     heroPhoto.style.backgroundImage = `url("${photos[0].image}")`;
 
-    // Keep the user's saved loop state.
+
     loopButton.textContent = loopEnabled ? "LOOP ON" : "LOOP OFF";
 }
 
 init();
-// ==========================================
-// PHOTO GALLERY
-// ==========================================
+
+
 
 const photoGallery = document.getElementById("photoGallery");
 
@@ -620,7 +612,6 @@ for (let i = 1; i <= 20; i++) {
     const item = document.createElement("div");
     item.className = "gallery-item";
 
-    // Make every 6th photograph larger
     if (i === 1 || i === 6 || i === 12 || i === 18) {
         item.classList.add("large");
     }
